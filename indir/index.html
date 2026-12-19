@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atandım'ı indir</title>
+<meta name="description" content="Kamu ilanları tek yerde. Puan, bölüm, şehir filtresi ve son gün uyarısı.">
+<meta property="og:title" content="Atandım'ı indir">
+<meta property="og:description" content="Kamu ilanları tek yerde. Puan, bölüm, şehir filtresi ve son gün uyarısı.">
+<meta property="og:image" content="https://smailozkaya.github.io/atandim-legal/indir/logo.png">
+<link rel="icon" href="./logo.png">
+<script>
+  // Telefona gore dogru magazaya yonlendir; bilgisayarda iki buton gorunur.
+  (function () {
+    var IOS = 'https://apps.apple.com/tr/app/id6837815619';
+    var ANDROID = 'https://play.google.com/store/apps/details?id=com.atandim.app';
+    var ua = navigator.userAgent || '';
+    var ipadOS = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+    if (/iPhone|iPad|iPod/i.test(ua) || ipadOS) location.replace(IOS);
+    else if (/Android/i.test(ua)) location.replace(ANDROID);
+  })();
+</script>
+<style>
+  :root { --bg: #0A0F1F; --ink: #FFFFFF; --muted: #A0A8C3; --accent: #FF9F1C; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse 90% 60% at 50% 30%, #1C2756 0%, var(--bg) 70%); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; text-align: center;
+  }
+  .kutu { padding: 40px 20px; max-width: 420px; width: 100%; }
+  img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 12px 40px rgba(255,159,28,0.35); }
+  h1 { font-size: 30px; margin: 22px 0 6px; letter-spacing: -0.5px; }
+  p { color: var(--muted); margin: 0 0 28px; line-height: 1.5; }
+  a.dugme {
+    display: block; padding: 16px; margin: 12px 0; border-radius: 14px; text-decoration: none;
+    font-weight: 700; font-size: 17px; color: #0A0F1F; background: var(--accent);
+  }
+  a.dugme.ikincil { background: #FFFFFF; }
+  .alt { margin-top: 28px; font-size: 13px; color: var(--muted); }
+  .alt a { color: var(--muted); }
+</style>
+</head>
+<body>
+  <div class="kutu">
+    <img src="./logo.png" alt="Atandım">
+    <h1>Atandım</h1>
+    <p>Kamu ilanları tek yerde.<br>Puan, bölüm, şehir filtresi ve son gün uyarısı.</p>
+    <a class="dugme" href="https://apps.apple.com/tr/app/id6837815619">App Store'dan indir</a>
+    <a class="dugme ikincil" href="https://play.google.com/store/apps/details?id=com.atandim.app">Google Play'den indir</a>
+    <div class="alt">Atandım bağımsız bir uygulamadır; resmî kurumlarla bağlantısı yoktur.<br><a href="../gizlilik.html">Gizlilik</a> · <a href="../kullanim-kosullari.html">Kullanım Koşulları</a></div>
+  </div>
+</body>
+</html>
