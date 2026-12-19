@@ -16,8 +16,8 @@
     var ANDROID = 'https://play.google.com/store/apps/details?id=com.atandim.app';
     var ua = navigator.userAgent || '';
     var ipadOS = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
-    if (/iPhone|iPad|iPod/i.test(ua) || ipadOS) location.replace(IOS);
-    else if (/Android/i.test(ua)) location.replace(ANDROID);
+    if (/Android/i.test(ua)) location.replace(ANDROID);
+    else if (/iPhone|iPad|iPod/i.test(ua) || ipadOS) location.replace(IOS);
   })();
 </script>
 <style>
