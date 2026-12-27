@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Atandım'ı indir</title>
+<meta name="description" content="Memur ve personel alımı ilanları tek yerde.">
+<meta property="og:title" content="Atandım'ı indir">
+<meta property="og:description" content="Memur ve personel alımı ilanları tek yerde.">
+<link rel="icon" href="../indir/logo.png">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center;
+    background: #0A0F1F; color: #FFFFFF; text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  main { padding: 32px 20px; max-width: 420px; width: 100%; }
+  img { width: 104px; height: 104px; border-radius: 24px; }
+  h1 { font-size: 30px; margin: 20px 0 6px; }
+  p { color: #B4BBD3; margin: 0 0 26px; line-height: 1.5; font-size: 16px; }
+  a.dugme { display: block; padding: 18px 16px; margin: 12px 0; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 18px; color: #0A0F1F; background: #FF9F1C; }
+  a.dugme.iki { background: #1C2747; color: #FFFFFF; font-size: 16px; padding: 15px 16px; }
+  a:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+  #olmadi { margin-top: 26px; padding-top: 20px; border-top: 1px solid #26304F; }
+  #olmadi p { margin: 0 0 8px; font-size: 15px; }
+  .alt { margin-top: 26px; font-size: 13px; color: #98A1BE; line-height: 1.5; }
+  .alt a { color: #98A1BE; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img src="../indir/logo.png" alt="">
+  <h1>Atandım</h1>
+  <p>Memur ve personel alımı ilanları tek yerde.<br>Puanını yaz, sana uyanları gör.</p>
+  <a class="dugme" id="play" href="https://play.google.com/store/apps/details?id=com.atandim.app">Google Play'de aç</a>
+  <a class="dugme" id="apple" href="https://apps.apple.com/tr/app/id6837815619">App Store'da aç</a>
+  <div id="olmadi" hidden>
+    <p>Açılmadı mı?</p>
+    <a class="dugme iki" id="chrome" href="https://play.google.com/store/apps/details?id=com.atandim.app">Chrome'da aç</a>
+    <p>Ya da Google Play'de "Atandım" diye arat.</p>
+  </div>
+  <div class="alt">Atandım bağımsız bir uygulamadır, resmî kurumlarla bağlantısı yoktur.<br><a href="../gizlilik.html">Gizlilik</a> · <a href="../kullanim-kosullari.html">Kullanım Koşulları</a></div>
+</main>
+<script>
+  // Instagram'in ic tarayicisi play.google.com'u Play Store'a devretmiyor: dugme uygulamayi intent ile acar.
+  // ?k=memur gibi bir kaynak yazilirsa magaza sayilarinda o hesap gorunur.
+  (function () {
+    var KAYNAK = { app: 'instagram', memur: 'instagram_memur', tiktok: 'tiktok', facebook: 'facebook' };
+    var k = new URLSearchParams(location.search).get('k');
+    k = Object.prototype.hasOwnProperty.call(KAYNAK, k) ? KAYNAK[k] : 'site';
+    var ref = encodeURIComponent('utm_source=' + k + '&utm_medium=social&utm_campaign=profil');
+    var yol = 'play.google.com/store/apps/details?id=com.atandim.app&referrer=' + ref;
+    var web = 'https://' + yol;
+    var ios = 'https://apps.apple.com/tr/app/apple-store/id6837815619?pt=129798646&ct=' + k + '&mt=8';
+    var ua = navigator.userAgent || '', el = function (i) { return document.getElementById(i); };
+    var android = /Android/i.test(ua);
+    var apple = !android && (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+    el('play').href = web; el('apple').href = ios;
+    if (apple) { el('play').hidden = true; }
+    if (!android) return;
+    el('apple').hidden = true;
+    var geri = ';S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+    el('play').href = 'intent://details?id=com.atandim.app&referrer=' + ref + '#Intent;scheme=market;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.vending' + geri;
+    el('chrome').href = 'intent://' + yol + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome' + geri;
+    el('play').addEventListener('click', function () { setTimeout(function () { el('olmadi').hidden = false; }, 1500); });
+  })();
+</script>
+</body>
+</html>
