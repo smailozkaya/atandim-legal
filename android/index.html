@@ -48,7 +48,7 @@
   // Instagram'in ic tarayicisi play.google.com'u Play Store'a devretmiyor: dugme uygulamayi intent ile acar.
   // ?k=memur gibi bir kaynak yazilirsa magaza sayilarinda o hesap gorunur.
   (function () {
-    var KAYNAK = { app: 'instagram', memur: 'instagram_memur', tiktok: 'tiktok', facebook: 'facebook' };
+    var KAYNAK = { app: 'instagram', memur: 'instagram_memur', ilan: 'instagram_ilan', tiktok: 'tiktok', facebook: 'facebook' };
     var k = new URLSearchParams(location.search).get('k');
     k = Object.prototype.hasOwnProperty.call(KAYNAK, k) ? KAYNAK[k] : 'site';
     var ref = encodeURIComponent('utm_source=' + k + '&utm_medium=social&utm_campaign=profil');
