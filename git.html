@@ -1,0 +1,19 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Atandım</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(140deg,#131c6b,#2b4be8 55%,#6b4dff);font-family:Manrope,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#fff;text-align:center}main{max-width:380px;width:100%}h1{font-size:30px;line-height:1.2;margin:0 0 10px;font-weight:800}p{font-size:16px;line-height:1.55;color:#e4e9ff;margin:0 0 24px}a.d,button{display:block;width:100%;border:0;border-radius:30px;padding:18px;margin:0 0 12px;font:800 17px/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer;background:#ffd166;color:#14206b}a.i{background:rgba(255,255,255,.16);color:#fff}small{color:#d5dcff;font-size:13px;line-height:1.5;display:block}</style></head><body><main><h1>Atandım açılıyor</h1><p>Kendiliğinden açılmazsa düğmeye dokun.</p>
+<a class="d" id="ac">Uygulamada aç</a><a class="d i" id="indir">Uygulama yüklü değil, indir</a>
+<small>İndirdikten sonra aynı hesapla gir, kaldığın yerden devam edersin.</small></main><script>
+const q=new URLSearchParams(location.search),m=/^[0-9a-f-]{36}$/i.test(q.get('m')||'')?q.get('m'):null;
+const rpc=(f)=>fetch('https://xlxxhiystvvacjhdmzyy.supabase.co/rest/v1/rpc/'+f,{method:'POST',keepalive:true,headers:{apikey:'sb_publishable_Fl2G1NKG5QaHHoin9N5f1g_ck14ho9i','Content-Type':'application/json'},body:JSON.stringify({m})});
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const magaza=ios?'https://apps.apple.com/tr/app/id6837815619':'https://play.google.com/store/apps/details?id=com.atandim.app';
+const s=q.get('s'),l=q.get('l');
+// Yalnızca bilinen ekranlar: bağlantıya başka adres yazılıp kullanılamasın.
+const tel=ios||/Android/.test(navigator.userAgent);
+const yol=s==='teklif'?'teklif':s==='uygun'?'uygun'+(/^[0-9a-f-]{36}$/i.test(l||'')?'?l='+l:''):s==='profil'?'onboarding/wizard/egitim?mode=edit':'';
+// Kart sorunu mağazanın kendi abonelik sayfasında çözülür.
+const ac=s==='kart'?(ios?'https://apps.apple.com/account/subscriptions':'https://play.google.com/store/account/subscriptions?package=com.atandim.app'):ios?'atandim://'+yol:'intent://'+yol+'#Intent;scheme=atandim;package=com.atandim.app;S.browser_fallback_url='+encodeURIComponent(magaza)+';end';
+document.getElementById('ac').href=ac;document.getElementById('indir').href=magaza;
+if(m)rpc('outreach_click').catch(()=>{});
+if(s==='kart'){document.querySelector('h1').textContent='Ödeme yöntemini güncelle';document.getElementById('ac').textContent='Mağazada aç';document.getElementById('indir').remove();document.querySelector('small').remove()}
+if(tel)setTimeout(()=>{location.href=ac},300);
+else if(s!=='kart'){document.querySelector('h1').textContent='Telefonundan aç';document.querySelector('p').textContent='Atandım bir telefon uygulaması. Bu maili telefonunda açıp düğmeye dokun ya da uygulamayı indir.';const a=document.getElementById('ac');a.textContent='App Store';a.href='https://apps.apple.com/tr/app/id6837815619';const i=document.getElementById('indir');i.textContent='Google Play'}
+</script></body></html>
